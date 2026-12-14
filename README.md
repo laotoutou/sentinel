@@ -43,6 +43,18 @@ npm run build && npm link
 ```
 </details>
 
+### Use a hosted Chromium browser
+
+Set `SENTINEL_CDP_ENDPOINT` to the complete browser-level CDP WebSocket URL
+that your [hosted virtual browser](https://cloudbrowser.tv/virtual-browser)
+provides. Keep the endpoint in the runtime environment or a secret store.
+
+If you only run against remote Chromium, install with
+`SENTINEL_SKIP_BROWSER_DOWNLOAD=1 npm install -g @trysentinel/qa`.
+`sentinel doctor` reports that a remote browser is configured, and Sentinel
+checks the connection when the run starts. Each run opens its own browser
+context. The browser host continues to manage the remote browser's lifetime.
+
 ## Preflight
 
 ```bash
