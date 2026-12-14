@@ -30,7 +30,7 @@ export ANTHROPIC_API_KEY=sk-ant-...   # the model that drives the browser
 
 That puts the `sentinel` command on your PATH. Prefer not to install globally? `npx @trysentinel/qa <command>` works too.
 
-The install downloads Chromium for you (~150&nbsp;MB, one-time). If you installed with `--ignore-scripts` or the download was blocked, fetch it once with `npx playwright install chromium` — `sentinel doctor` will flag it if it's missing.
+The install downloads Chromium for you (~150&nbsp;MB, one-time). For local runs, if you installed with `--ignore-scripts` or the download was blocked, fetch Chromium once with `npx playwright install chromium`. `sentinel doctor` flags a missing local installation.
 
 <details>
 <summary>From source (for contributors)</summary>
@@ -61,7 +61,7 @@ context. The browser host continues to manage the remote browser's lifetime.
 sentinel doctor
 ```
 
-Checks Node version, `ANTHROPIC_API_KEY`, the Chromium install, output-dir writability, and (if a key is set) API reachability. Exits non-zero only on a hard failure.
+Checks Node version, `ANTHROPIC_API_KEY`, the browser configuration, output-dir writability, and (if a key is set) API reachability. Exits non-zero only on a hard failure.
 
 ## Run
 
